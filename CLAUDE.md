@@ -30,6 +30,6 @@ Every interaction should leave me with at least one lesson, not just a finished 
 ## Journals — always update
 Update the journals at the end of every session that does meaningful work. Don't wait to be asked.
 - **Every project:** the project's own `journal.md` (sessions, decisions, next steps, lessons).
-- **ryAIn Consulting and local web agency work** (anything in `ryainconsulting/` or `Local Website Build/`, including client sites): also update `ryainconsulting/journal.md`, plus the client's own journal and `Local Website Build/journal.md` for client site work.
+- **ryAIn Consulting and local web agency work** (anything in `Local Website Build/`, including `Local Website Build/ryainconsulting/` and client sites): also update `Local Website Build/ryainconsulting/journal.md`, the single ryAIn journal. The root `ryainconsulting/` folder is retired; it holds only a pointer., plus the client's own journal and `Local Website Build/journal.md` for client site work.
 - **BJJ For The Planet work** (website, CharitySpar, flyers, brand): `BJJ For The Planet/journal.md`.
 
