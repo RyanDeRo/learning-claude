@@ -18,6 +18,8 @@ Every project should be justifiable against at least one of these two goals. If 
 ## How each project is organized
 Every real project lives in its own subfolder (e.g. `Local Website Build/`, `Focus Timer - BJJ/`) with its own `CLAUDE.md` for project-specific rules, its own journal, and its own context. This root file sets the overarching philosophy; subfolder files set the specifics. Both apply when working inside a subfolder — read the local one first, but this one still governs tone and priorities.
 
+**Launch Claude from the project folder you're working in** (e.g. `Local Website Build/` for any agency or client work), not from this root. Skills, commands and memory are loaded per launch folder, so the agency's `/local-seo`, `/update-journals` and design skills only exist when you start there. This root deliberately has no `.claude/commands/`. If a reusable command is ever needed here, it must not copy one from a project folder.
+
 ## How to work with me
 - Teach as we go. When you make a technical or business choice, say why, and name the tradeoff you picked over.
 - Treat every project as a chance to build a transferable skill (prompting, AI tool usage, folder/context structure, judgment about when AI output is good enough) — not just to ship the artifact.
