@@ -1,5 +1,5 @@
 ---
-name: frontend-design
+name: fightfocus-ui
 description: Design and iterate on the FightFocus UI. Use when asked to improve the look of a screen, redesign a component, audit visual consistency, or make the app feel more polished. Launches the dev server, opens the browser, and iterates on live visual output.
 ---
 
