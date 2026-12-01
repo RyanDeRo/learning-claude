@@ -30,8 +30,8 @@ Every real project lives in its own subfolder (e.g. `Local Website Build/`, `Foc
 Every interaction should leave me with at least one lesson, not just a finished task. End each response that does real work with a short **Lesson** section (2–4 sentences): one transferable idea from what we just did — an AI/tooling concept, a business or consulting principle, or a judgment call and why it went the way it did. Favor lessons that transfer across projects and side-income lanes. Don't pad: for a trivial one-line answer, skip it. Record the useful ones in the journal entry for that session under a **Lessons** heading.
 
 ## Journals — always update
-Update the journals at the end of every session that does meaningful work. Don't wait to be asked.
-- **Every project:** the project's own `journal.md` (sessions, decisions, next steps, lessons).
-- **ryAIn Consulting and local web agency work** (anything in `Local Website Build/`, including `Local Website Build/ryainconsulting/` and client sites): also update `Local Website Build/ryainconsulting/journal.md`, the single ryAIn journal. The root `ryainconsulting/` folder is retired; it holds only a pointer., plus the client's own journal and `Local Website Build/journal.md` for client site work.
-- **BJJ For The Planet work** (website, CharitySpar, flyers, brand): `BJJ For The Planet/journal.md`.
+Update the journal at the end of every session that does meaningful work. Don't wait to be asked.
+- **Every project:** the project's own `journal.md` (sessions, decisions, next steps, lessons). BJJ For The Planet work (website, CharitySpar, flyers, brand) goes in `BJJ For The Planet/journal.md`.
+- **Agency and ryAIn work** (anything in `Local Website Build/`): follow the journal rule in `Local Website Build/CLAUDE.md`. It owns that rule. The root `ryainconsulting/` folder is retired and holds only a pointer.
+- **Promote lessons that change behavior.** If a lesson should change how future work is done, add it to the rule's owner (a CLAUDE.md or a skill) in the same session. A lesson that only sits in a journal doesn't change anything.
 
