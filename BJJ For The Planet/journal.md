@@ -47,3 +47,73 @@
 **QA:** Verified in Chrome — pin/scale/letter-spacing animation triggers correctly on scroll, no console errors, Get Involved/support-line render as intended, footer/header anchors still resolve. Wasn't able to get a live mobile-viewport screenshot this session (the browser automation's resize tool didn't actually change the tab's viewport, confirmed via `window.innerWidth`), but the responsive rules reuse the site's existing tested breakpoints (860px, 640px) with no structural changes to how they apply — worth a manual mobile check next time the site's opened on a phone.
 
 **Still open:** same follow-up list as above, plus mobile visual QA on this hero change specifically, and eventually swapping the logo sweep for a real retreat photo once one exists.
+
+## 2026-10-28 — DNS cutover: bjjfortheplanet.com → Netlify
+
+**What was done:** Pointed the live domain at the Netlify-hosted static site (`bjjfortheplanet.netlify.app`) by switching nameservers to Netlify DNS (`dns1–4.p05.nsone.net`) in the Whostpress client area. Confirmed via whois/dig the same night: registry shows Netlify nameservers, A records resolve to Netlify, and Netlify serves the new site for the domain.
+
+**Findings before the switch:**
+- Old setup: WordPress on Whostpress shared hosting ($72/yr, renews 2026-12-26), DNS on the host's `supercp.com` nameservers, domain registered through Whostpress (eNom reseller).
+- Domain email: only cPanel's default `bjjforth@` account (3 KB, 0 sends) — unused, so no MX records were carried over. Site uses the Gmail address.
+- Took a full hosting backup before the switch (Ryan downloaded it).
+
+**Decisions:**
+- Netlify DNS (nameserver change) over just repointing A records at the old host — so DNS doesn't depend on the hosting account being cancelled. Tradeoff: any records still needed must be recreated in Netlify (none were).
+- No redirects for old WordPress URLs (/about-us, /donate, old blog posts) — Ryan confirmed nobody uses them; old blog posts dropped.
+
+**Next steps:**
+- Transfer domain registration (can start now — no need to wait for mid-Nov) from Whostpress to Porkbun (~$11/yr). Domain renews at Whostpress for $15 on 2026-12-11 — transfer before then.
+- ~~Before 2026-12-26: cancel Whostpress "Shared Hosting – Starter"~~ — 2026-10-28: no self-serve cancel button, so Ryan opened a support ticket requesting cancellation at end of billing period (domain explicitly excluded). Follow up: confirm Whostpress replied and the service shows as cancelling.
+- Netlify HTTPS: Let's Encrypt cert for bjjfortheplanet.com confirmed issued same night (valid to 2027-01-27, auto-renews). Net cost goes from ~$87/yr ($72 hosting + $15 domain) to ~$11/yr.
+
+## 2026-11-02 — Status check: stopping WordPress/Whostpress payments
+
+**Findings:**
+- Site is live on Netlify (HTTPS 200, served by Netlify Edge); nameservers are still Netlify's. DNS cutover is done.
+- Whostpress cancellation ticket YCS-280179 (opened 2026-10-28) has only the automatic "ticket opened" email. No person has replied in 5 days, so nothing is confirmed cancelled yet.
+- Domain is still at eNom/Whostpress, locked (`clientTransferProhibited`). The Porkbun transfer hasn't started. Registry expiry is 2026-12-26 (earlier note said 12-11; that may be when Whostpress sends the renewal invoice).
+- Searched Gmail for other recurring charges tied to the site: only Whostpress (hosting + domain renewal). No paid WordPress plugins or themes to cancel.
+
+**Plan (order matters):** transfer the domain first, while the Whostpress login still works (you need it to get the unlock/auth code). Then confirm the hosting is cancelled, turn off auto-renew, and remove the saved card.
+
+**Later 2026-11-02, domain transfer started:**
+- Registrar lock disabled at Whostpress. Requested the EPP code (it's emailed to the registrant address). Ryan paid Porkbun for the transfer. Registry shows `pendingTransfer`. Nameservers are still Netlify's and the site returns 200.
+- Found two **add-ons** we didn't know about, both renewing 2026-12-26 along with the hosting: RapidSSL certificate ($17.95/yr) and CodeGuard 1GB Lite backups ($7.50/yr). Neither is needed: Netlify provides free SSL, and CodeGuard backs up the old WordPress site, which we already have a full backup of. The real Whostpress total was about $112/yr ($72 + $17.95 + $7.50 + $15 domain), not $87.
+- Hosting still shows ACTIVE (not "cancelling"). Ticket YCS-280179 hasn't had a human reply. The cancellation request needs to name the add-ons too.
+- Follow-up posted on ticket YCS-280179 (2026-11-02) asking to cancel hosting + RapidSSL + CodeGuard at end of term and to leave the domain transfer alone.
+- Next: (1) watch for Whostpress confirmation; (2) after Porkbun shows the transfer complete, check NS/site, then remove the saved card from Whostpress.
+
+**Later 2026-11-02, domain transfer COMPLETE:**
+- Ryan approved the transfer email, and it finished the same night. Registry now shows registrar **Porkbun LLC**, with lock + delete-protection on. Expiry moved to **2026-12-26 → 2027-12-26** (the $11.81 transfer added a year). Nameservers are still Netlify's, and the site returns 200.
+- Remaining: (1) Whostpress confirms the hosting + RapidSSL + CodeGuard cancellation (ticket YCS-280179); (2) check that the Whostpress domain listing no longer shows the $15 Dec 11 renewal; (3) remove the saved card from Whostpress. If there's still no reply by ~Dec 1, remove the card anyway.
+- Porkbun account: check that auto-renew is on so the domain doesn't lapse in Dec 2027.
+
+**Later 2026-11-02, Whostpress card removed:**
+- Ryan deleted the saved card. Checked: Payment Methods shows none, 0 unpaid invoices, and the account doesn't allow stored credit, so Whostpress has nothing it can charge.
+- Their dashboard still lists hosting/RapidSSL/CodeGuard as renewing 12-26 and the domain as Active/auto-renew 12-11. That listing is out of date (the domain is at Porkbun now), and their staff still haven't replied on the ticket (status "Customer-Reply"). Without a card, any renewal invoice just sits unpaid and the service lapses, which is what we want.
+- Expect: an unpaid-invoice email around 11-27 (domain) and 12-12 (hosting), then overdue/suspension notices. Ignore them, or reply on the ticket pointing to the cancellation request. Workstream #1 is effectively closed.
+- Porkbun auto-renew confirmed ON (Ryan, 2026-11-02). Nothing left to do for the WordPress migration.
+
+## 2026-11-04 — Point Break BJJ x MDNC flyer (first render, awaiting review)
+
+**What:** A4 CharitySpar flyer for Point Break BJJ (Mullumbimby, NSW) featuring its chosen charity, the Mullumbimby & District Neighbourhood Centre (MDNC). Files: `Flyers/Point Break BJJ/pointbreak-mdnc-flyer.html` and `.pdf`.
+
+**Decisions:**
+- Community Noticeboard layout, headline "Roll to support the neighbourhood" (Australian spelling, matching MDNC's name).
+- No combat language, choking art or jokes, including the existing dragon and alien art. MDNC supports people affected by domestic and family violence, and Point Break describes its coaching as trauma-informed.
+- Both partners choose MDNC, so "whoever wins, the neighbourhood wins" stays true to the loser-pays mechanic.
+- One QR code (charityspar.com). Instagram and website are text in a promo strip, so nothing competes with the main action.
+- A4 rather than US Letter for Australian printing. White page so it prints on an office printer.
+- Tried a small 1800RESPECT support line; Ryan removed it.
+
+**QR problem found:** `qr-code-charityspar.png` encodes `https://www.charityspar.com`, and the `www` address doesn't resolve (only `charityspar.com` does). This flyer uses a new code, `Flyers/Point Break BJJ/qr-charityspar-pointbreak.png`, pointing to `https://charityspar.com`. The shared PNG is untouched. The alien, dragon and combo flyer PDFs all decode to the same dead `www` address. Ryan recalls an earlier fix using a generated QR code. No other CharitySpar QR turned up in this repo, so printed copies may differ from these files: scan one to confirm.
+
+**Checked:** one A4 page; new QR decodes to `https://charityspar.com` from a 300 dpi greyscale render of the PDF and that URL returns 200.
+
+**Not yet checked:** the in-app flow for choosing MDNC and paying (Ryan confirmed it works; the public page didn't expose it). No phone scan from a printed copy yet.
+
+**Later 2026-11-04:** Ryan approved the overall design and supplied MDNC's logo (`mdnc-logo-h90.png`), which replaced the text wordmark. It's only 367x90 px, about 134 ppi at print size, so it's slightly soft up close; ask MDNC for a higher-resolution file.
+
+Subhead rewritten from MDNC's own service description, supplied by Ryan. `pointbreak-mdnc-flyer.html` is the master copy; the PDF is exported from it with headless Chrome.
+
+**Next:** confirm whether the earlier flyers' `www` QR is a real problem (scan a printed copy); print a test copy and scan it; send the final proof to Point Break and MDNC before printing.
