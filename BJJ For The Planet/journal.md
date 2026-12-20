@@ -117,3 +117,4 @@
 Subhead rewritten from MDNC's own service description, supplied by Ryan. `pointbreak-mdnc-flyer.html` is the master copy; the PDF is exported from it with headless Chrome.
 
 **Next:** confirm whether the earlier flyers' `www` QR is a real problem (scan a printed copy); print a test copy and scan it; send the final proof to Point Break and MDNC before printing.
+- 2026-12-12: Video content for BJJFTP is now made in `Video Studio/` (its own private repo). Brand kit: `Video Studio/brands/bjj-for-the-planet/brand-kit.md`. See `Video Studio/journal.md`.
