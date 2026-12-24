@@ -1658,3 +1658,28 @@ Session Complete → XP Award → New Technique Unlocked → Lesson Card → Con
 - Store the raw number (total XP) and work out the rank from it. Then you can add or change ranks later without touching saved data.
 
 **Status:** Complete, merged to `main`
+
+---
+
+## 2026-12-23 — Session Wrap-Up: Start Here Next Time
+
+**Where things stand:**
+- Live at https://focus-timer-screen-lock-bjj.vercel.app: animated fighters, the return moment, the living dojo, and all 32 belt ranks
+- The user tested the art on a real phone ("looks good overall"). The new belts were only tested in Chrome.
+- Everything is merged to `main`. No unfinished work.
+
+**Next steps, in order:**
+1. Three small fixes:
+   - Reloading the success screen gives an extra lesson (`RevealScreen.tsx` awards it when the screen opens)
+   - The timer shows 00:00 before a session instead of the chosen length
+   - The timer's last digit is cut off on 360px-wide phones
+2. App Store prep (Capacitor)
+
+**Not checked yet:** reduced motion, the morning light
+
+**To roll back the art:** tag `fightfocus-before-art-overhaul`. It also predates the new belts.
+
+## Lessons
+- End a session with a "start here" note: what's live, what's next, what's untested. The next session, human or AI, can begin without rereading everything.
+
+**Status:** Complete, paused here
