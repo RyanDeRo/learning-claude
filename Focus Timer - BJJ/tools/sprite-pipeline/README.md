@@ -39,7 +39,6 @@ tools/sprite-pipeline/.venv/bin/python tools/sprite-pipeline/compose_strip.py pu
 
 Run it again if you ever re-slice her idle or celebration sheets.
 
-## Old scripts
+## recolor_belt.py
 
-`liftsubject`, `normalize.py`, `recolor_skin.py` and `recolor_belt.py` made the still
-sprites in `public/sprites/`. They go away together with those files.
+Not run by hand. `slice_sheet.py` uses its belt detection.

@@ -1600,3 +1600,31 @@ Session Complete → XP Award → New Technique Unlocked → Lesson Card → Con
 - When an AI tool refuses or errors, change the wording before changing the plan. "Game character", calm words and "generate now" fixed most failures. When it keeps saying no, change the design: the frames we already had were enough.
 
 **Status:** Built, waiting on the user's phone test — on branch `fightfocus-art-overhaul`, not live
+
+---
+
+## 2026-12-23 — Art Overhaul Merged to Main
+
+**What we did:**
+- User tested on a real phone: "looks good overall"
+- Deleted the 240 old sprites, `gym-background.jpg`, and the scripts that only served them (`liftsubject`, `normalize.py`, `recolor_skin.py`)
+- Merged `fightfocus-art-overhaul` into `main`, which updates the live app
+
+**Files changed:**
+- Deleted: `public/sprites/`, `public/gym-background.jpg`, three old pipeline tools
+- `CLAUDE.md`, `tools/sprite-pipeline/README.md`, `.gitignore`, `journal.MD`
+
+**Decisions made:**
+- Kept `recolor_belt.py`: the new slicer still uses its belt detection
+
+**Next steps:**
+1. Belts past blue (`BELT_PROGRESSION` stops at blue, 4 stripes)
+2. Extra lesson when the success screen reloads
+3. Timer shows 00:00 before a session instead of the chosen length
+
+**To roll back:** the old app is at the tag `fightfocus-before-art-overhaul`
+
+## Lessons
+- Search for who uses a file before deleting it. One "old" script turned out to be needed by the new one.
+
+**Status:** Complete

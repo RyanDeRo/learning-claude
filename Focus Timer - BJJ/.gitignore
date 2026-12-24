@@ -31,4 +31,3 @@ npm-debug.log*
 
 # Sprite pipeline tooling - rebuildable, not committed (see tools/sprite-pipeline/README.md)
 tools/sprite-pipeline/.venv/
-tools/sprite-pipeline/liftsubject
