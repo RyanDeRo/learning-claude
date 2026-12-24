@@ -1531,3 +1531,30 @@ Session Complete → XP Award → New Technique Unlocked → Lesson Card → Con
 - When a model can't produce something directly (images), ask whether it can write a program that does
 
 **Status:** In progress — Route B ready to review, Route A not started
+
+---
+
+## 2026-12-23 — Art Test: Gemini Sprite Sheet vs. 3D Fighter
+
+**What we did:**
+- Route A: gave Gemini 3 existing poses and asked for all 8 frames of the move in ONE image. Same face, hair and gi in every frame.
+- Wrote `slice_sheet.py`: cuts a sheet into frames with one scale, one ground line and one shared palette, then recolors the belt
+- Comparison page now shows today / Route A / Route B in the dojo
+
+**Files changed:**
+- `tools/sprite-pipeline/slice_sheet.py` (new), `tools/fighter3d/compare/`, `art examples/motion-test/male-rise-fist.jpeg` (new), `journal.MD`
+
+**Findings:**
+- Route A looks clearly better and keeps the current fighter. Fewer frames, and each sheet needs checking: frame 5 copied the old idle's heavy outline (skipped), and the other generation switched arms mid-move.
+- Route B is smoother and easy to control, but plainer
+
+**Next steps:**
+1. User picks a route (Helio recommends A)
+2. Then: animation player → full move set → return moment → living dojo
+
+## Lessons
+- Ask for all animation frames in one image. Frames drawn together match; frames drawn separately drift.
+- Don't reload a Gemini chat while it's generating
+- A cheap test can overturn the expert's guess: Helio expected Route B to win
+
+**Status:** Waiting on the user's pick
