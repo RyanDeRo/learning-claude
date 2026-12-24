@@ -1498,3 +1498,36 @@ Session Complete → XP Award → New Technique Unlocked → Lesson Card → Con
 - Scope style changes to where they're needed (`.scroll-content .dojo-button`) instead of changing a shared style that other screens rely on
 
 **Status:** Complete locally
+
+---
+
+## 2026-12-23 — Art Overhaul Started: Restore Point + 3D Fighter Test
+
+**What we did:**
+- Saved the whole app as a restore point: git tag `fightfocus-before-art-overhaul` (pushed). New work is on the branch `fightfocus-art-overhaul`; `main` and the live site are unchanged.
+- Agreed the overhaul plan: test two art routes, no paid tools, make the return moment the star, one living dojo first
+- Built Route B: a fighter sculpted in code and rendered as pixel art, doing a 16-frame low stance → stand → fist raise
+- Put it next to today's sprite in the real dojo on a comparison page
+
+**Files changed:**
+- `tools/fighter3d/fighter.py` (new): the fighter, the move, and the pixel renderer
+- `tools/fighter3d/compare/` (new, temporary): comparison page
+- `journal.MD`
+
+**Decisions made:**
+- Opus 5.6 can't generate images, so it either directs an image tool or builds the art in code
+- Python shapes that melt together instead of three.js: softer cloth, no new dependency, and it reuses the sprite pipeline's setup
+- PixelLab is out (no paid tools). Route A will use Gemini.
+
+**Next steps:**
+1. Route A test in Gemini (needs OK for downloads; an unsent draft in Gemini's prompt box must not be overwritten)
+2. User picks a route, then: animation player → full move set → return moment → living dojo
+
+**To roll back:** the old app is at the tag `fightfocus-before-art-overhaul`
+
+## Lessons
+- Before a big change, tag a restore point and work on a branch. Then trying bold ideas is cheap.
+- Test the riskiest unknown on one small piece (one move, one fighter) before rebuilding everything
+- When a model can't produce something directly (images), ask whether it can write a program that does
+
+**Status:** In progress — Route B ready to review, Route A not started

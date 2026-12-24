@@ -1,0 +1,21 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FightFocus art test</title>
+<style>
+body{margin:0;background:#1a1a2e;color:#fff;font:16px/1.4 -apple-system,sans-serif}
+main{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;padding:16px}
+figure{margin:0;width:min(358px,100%)}figcaption{padding:8px 0}
+.s{position:relative;aspect-ratio:4/3;overflow:hidden;background:url(/dojo-background.jpg) center bottom/cover}
+.sh{position:absolute;left:39%;width:22%;height:4%;bottom:8.5%;border-radius:50%;background:#0006;filter:blur(3px)}
+.s img,.s canvas{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);height:48%}
+canvas{image-rendering:pixelated}
+@keyframes b{0%,50%,100%{transform:translateX(-50%)}25%{transform:translateX(-50%) translateY(-4px) scale(1.03)}}
+.s img{animation:b 1.2s ease-in-out infinite}
+</style>
+<main>
+<figure><div class="s"><div class="sh"></div><img src="/sprites/base/tone-3/blue/training.png" alt="Current fighter"></div><figcaption>Today: one still image that pulsates</figcaption></figure>
+<figure><div class="s"><div class="sh"></div><canvas width="128" height="160"></canvas></div><figcaption>Route B: 3D fighter shown as pixels, 16 frames</figcaption></figure>
+</main>
+<script>
+const g=document.querySelector('canvas').getContext('2d'),im=new Image();im.src='routeB.png';
+const ms=i=>i===0?700:i===8?160:i===15?1300:80;let i=0;
+im.onload=function f(){g.clearRect(0,0,128,160);g.drawImage(im,i*128,0,128,160,0,0,128,160);const d=ms(i);i=(i+1)%16;setTimeout(f,d)}
+</script>
