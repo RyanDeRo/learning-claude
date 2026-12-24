@@ -259,9 +259,9 @@ Each colored belt has 4 stripes. Black belt has degrees; completing black belt a
 
 **Promotion moment:** On a new belt, the reveal screen plays `celebration`, then `promotion`: the old belt comes off, a flash, and the new one is tied on. Same animation for every promotion — the new belt color is the payoff. A tap skips ahead.
 
-**Note on pacing:** XP per stripe is a tuning decision. Target: 1–2 sessions per day reaches Blue Belt in ~3–4 months. Coral is a multi-year journey for power users — intentional long tail.
+**Note on pacing:** XP per stripe is a tuning decision. Blue comes early on purpose, as a quick first win. Coral is a multi-year journey for power users — intentional long tail.
 
-**Current numbers (2026-12-23):** all 32 ranks live in one table, `XP_FOR_BELT` in `src/constants/beltSystem.ts`. At one or two 25-minute sessions a day: blue in about 2 weeks, purple 6 weeks, brown 5 months, black 1 year, coral 3 years. **Open question:** blue comes much sooner than the 3–4 month target above. Slowing it down would lower the rank of people who already earned it, so it needs a decision before launch.
+**Current numbers (2026-12-23):** all 32 ranks live in one table, `XP_FOR_BELT` in `src/constants/beltSystem.ts`. At one or two 25-minute sessions a day: blue in about 2 weeks, purple 6 weeks, brown 5 months, black 1 year, coral 3 years. **Decided 2026-12-23:** blue stays at about 2 weeks (the earlier target was 3–4 months).
 
 ---
 

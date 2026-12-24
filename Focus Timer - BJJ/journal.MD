@@ -1648,7 +1648,7 @@ Session Complete → XP Award → New Technique Unlocked → Lesson Card → Con
 - White and blue numbers are unchanged, so nobody loses a rank
 - New belts slow down on purpose: purple 6 weeks, brown 5 months, black 1 year, coral 3 years at 1–2 sessions a day
 
-**Open question:** blue takes about 2 weeks, but the PRD says 3–4 months. Decide before launch.
+**Decided by the user:** blue stays at about 2 weeks as an early win. The PRD's old 3–4 month target is updated.
 
 **Next steps:**
 1. Extra lesson when the success screen reloads
@@ -1657,4 +1657,4 @@ Session Complete → XP Award → New Technique Unlocked → Lesson Card → Con
 ## Lessons
 - Store the raw number (total XP) and work out the rank from it. Then you can add or change ranks later without touching saved data.
 
-**Status:** Built, on branch `fightfocus-belts`, waiting for the OK to merge
+**Status:** Complete, merged to `main`
