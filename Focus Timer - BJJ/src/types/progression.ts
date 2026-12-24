@@ -2,7 +2,7 @@
  * Progression system types
  *
  * 🎓 THE BELT SYSTEM:
- * BJJ uses colored belts with 4 stripes per belt.
+ * BJJ uses colored belts with 4 stripes per belt. Black belts have 10 degrees instead.
  * Each stripe requires multiple sessions to earn.
  * This is a long-term progression system (months to years).
  */
@@ -16,10 +16,10 @@ export type BeltColor =
   | 'black'
   | 'coral'  // Ultimate rank
 
-// Belt rank with stripes (0-4 stripes per belt)
+// Belt rank with stripes (called degrees on a black belt)
 export interface BeltRank {
   color: BeltColor
-  stripes: number  // 0-4 (0 = no stripes, 4 = ready for next belt)
+  stripes: number  // 0-4, or 0-10 on a black belt
 }
 
 // Single unlock (gear, decoration, etc.)

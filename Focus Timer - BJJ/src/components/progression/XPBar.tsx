@@ -1,4 +1,4 @@
-import { getProgressToNextRank, getNextBeltStage } from '@/constants/beltSystem'
+import { getProgressToNextRank, getNextBeltStage, stripeLabel } from '@/constants/beltSystem'
 
 /**
  * Progress bar showing advancement toward next belt/stripe
@@ -24,7 +24,7 @@ export function XPBar({ currentXP }: XPBarProps) {
   const { rank } = nextStage
   const nextRankName = rank.stripes === 0
     ? `${rank.color} belt`
-    : `${rank.color} belt (${rank.stripes} ${rank.stripes === 1 ? 'stripe' : 'stripes'})`
+    : `${rank.color} belt (${stripeLabel(rank)})`
 
   return (
     <div className="w-full">

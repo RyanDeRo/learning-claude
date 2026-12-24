@@ -64,7 +64,7 @@ export function RevealScreen({ session, onContinue }: RevealScreenProps) {
           <p className="text-2xl font-bold text-green-400">+{xp} XP</p>
           {newStripe && phase !== 'celebrate' && (
             <p className="font-bold text-amber-300 animate-slideUp">
-              New stripe on your {rankAfter.color} belt!
+              New {rankAfter.color === 'black' ? 'degree' : 'stripe'} on your {rankAfter.color} belt!
             </p>
           )}
         </div>

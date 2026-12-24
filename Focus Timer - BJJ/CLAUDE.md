@@ -89,7 +89,7 @@ Make sure to give me vibe coding and AI usage tips. This project is for the goal
 
 - **PRD:** Full product spec and architecture
 - **Journal:** Session-by-session progress log (update after EVERY interaction)
-- **Current Phase:** Art overhaul is live (animated fighters, return moment, living dojo). Next: belts past blue, then App Store prep. See the latest journal entry for the live task list.
+- **Current Phase:** Art overhaul is live (animated fighters, return moment, living dojo). All 32 belt ranks are built. Next: small fixes, then App Store prep. See the latest journal entry for the live task list.
 
 
 ## Persona

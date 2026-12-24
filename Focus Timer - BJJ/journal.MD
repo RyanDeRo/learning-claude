@@ -1628,3 +1628,33 @@ Session Complete → XP Award → New Technique Unlocked → Lesson Card → Con
 - Search for who uses a file before deleting it. One "old" script turned out to be needed by the new one.
 
 **Status:** Complete
+
+---
+
+## 2026-12-23 — All Belts, White to Coral
+
+**What we did:**
+- Added purple, brown, black (10 degrees) and coral: 32 ranks, up from 10
+- Belt badge now looks like a real belt: stripes on a black bar, red bar on the black belt. Before, white stripes on a white belt were invisible.
+- Coral belt is red and white panels on the fighter and the badge (it was a flat red placeholder)
+- Removed the unused gear unlocks from the belt list (the PRD dropped gear)
+
+**Files changed:**
+- `src/constants/beltSystem.ts`, `src/components/progression/BeltDisplay.tsx`, `XPBar.tsx`, `RevealScreen.tsx`, `src/utils/spriteRecolor.ts`, `src/types/progression.ts`, `PRD.MD`, `CLAUDE.md`
+
+**Checked:** ranks always rise; promotions to purple, brown, black and coral, new stripe and new degree in Chrome.
+
+**Decisions made:**
+- White and blue numbers are unchanged, so nobody loses a rank
+- New belts slow down on purpose: purple 6 weeks, brown 5 months, black 1 year, coral 3 years at 1–2 sessions a day
+
+**Open question:** blue takes about 2 weeks, but the PRD says 3–4 months. Decide before launch.
+
+**Next steps:**
+1. Extra lesson when the success screen reloads
+2. Timer shows 00:00 before a session. Its last digit is also cut off on 360px-wide phones.
+
+## Lessons
+- Store the raw number (total XP) and work out the rank from it. Then you can add or change ranks later without touching saved data.
+
+**Status:** Built, on branch `fightfocus-belts`, waiting for the OK to merge

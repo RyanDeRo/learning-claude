@@ -1,5 +1,6 @@
 import { BeltColor } from '@/types/progression'
 import { SkinTone } from '@/types/avatar'
+import { FRAME_W } from '@/constants/spriteConfig'
 
 /**
  * Paints a fighter sheet in the user's skin tone and belt color.
@@ -29,6 +30,9 @@ const TONES: Record<SkinTone, RGB> = {
   5: [-6, 0.92, 0.63],
   6: [-7, 0.88, 0.47],
 }
+
+// A coral belt is red and white panels. Panel width in sprite pixels.
+const CORAL_PANEL = 6
 
 const clamp = (n: number, lo = 0, hi = 255) => Math.min(hi, Math.max(lo, n))
 
@@ -86,9 +90,16 @@ export function loadSheet(src: string, tone: SkinTone, belt: BeltColor): Promise
     const seen = new Map<number, RGB>() // sheets only have a few dozen colors
     for (let i = 0; i < px.length; i += 4) {
       if (!px[i + 3]) continue
-      const id = (px[i] << 16) | (px[i + 1] << 8) | px[i + 2]
+      let color = belt
+      if (belt === 'coral') {
+        const n = i / 4
+        const x = (n % canvas.width) % FRAME_W
+        const y = Math.floor(n / canvas.width)
+        if (Math.floor((x + y) / CORAL_PANEL) % 2) color = 'white'
+      }
+      const id = (px[i] << 16) | (px[i + 1] << 8) | px[i + 2] | (color === belt ? 0 : 1 << 24)
       let out = seen.get(id)
-      if (!out) seen.set(id, (out = paint([px[i], px[i + 1], px[i + 2]], tone, belt)))
+      if (!out) seen.set(id, (out = paint([px[i], px[i + 1], px[i + 2]], tone, color)))
       px[i] = out[0]
       px[i + 1] = out[1]
       px[i + 2] = out[2]

@@ -261,6 +261,8 @@ Each colored belt has 4 stripes. Black belt has degrees; completing black belt a
 
 **Note on pacing:** XP per stripe is a tuning decision. Target: 1–2 sessions per day reaches Blue Belt in ~3–4 months. Coral is a multi-year journey for power users — intentional long tail.
 
+**Current numbers (2026-12-23):** all 32 ranks live in one table, `XP_FOR_BELT` in `src/constants/beltSystem.ts`. At one or two 25-minute sessions a day: blue in about 2 weeks, purple 6 weeks, brown 5 months, black 1 year, coral 3 years. **Open question:** blue comes much sooner than the 3–4 month target above. Slowing it down would lower the rank of people who already earned it, so it needs a decision before launch.
+
 ---
 
 ### 7.5 BJJ Academy Environment
