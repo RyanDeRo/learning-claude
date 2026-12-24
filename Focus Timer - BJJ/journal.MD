@@ -1558,3 +1558,46 @@ Session Complete → XP Award → New Technique Unlocked → Lesson Card → Con
 - A cheap test can overturn the expert's guess: Helio expected Route B to win
 
 **Status:** Waiting on the user's pick
+
+---
+
+## 2026-12-23 — Animated Fighters, Return Moment and Living Dojo
+
+**What we did:**
+- User picked Route A (Gemini sprite sheets), "by far"
+- Animation player: one image strip per move, played on a canvas. The app paints skin tone and belt color itself.
+- Man: all 5 animations (idle, training, celebration, discouraged, promotion). Woman: 4 of 5, promotion still being drawn.
+- Return moment: fighter gets up and celebrates → XP counts up → belt ceremony if a new belt was earned → lesson. A tap skips ahead.
+- Living dojo: bags sway, bamboo rustles, clouds drift, and the light follows the phone's clock (morning, day, dusk, night)
+- Moved the camera left. The window was cropped off on phones, and the fighter was covering the 柔術 scroll.
+- Retuned the skin tones to match the picker's color circles
+- Updated the PRD, CLAUDE.md, both art skills and the pipeline README. Removed the 3D prototype (still in git history).
+
+**Files changed:**
+- New: `src/constants/spriteConfig.ts`, `src/constants/dojoConfig.ts`, `src/utils/spriteRecolor.ts`, `src/components/gym/DojoBackdrop.tsx`, `tools/dojo/split_layers.py`, `public/fighters/`, `public/dojos/home/`
+- Rewritten: `AvatarRenderer.tsx`, `RevealScreen.tsx`; smaller edits in `BrokenScreen.tsx`, `DojoScene.tsx`, `progressionStore.ts`, `useTimer.ts`, `session.ts`, `globals.css`
+- `public/dojo-background.jpg` moved to `art examples/dojo/home.jpg`
+
+**Checked in Chrome at 390px:** onboarding, picker, idle, a real 60-second session, a broken session, white → blue promotion (man), day/dusk/night. Not checked: a real phone, reduced motion, the morning light.
+
+**Decisions made:**
+- App paints skin and belts at load. This reverses the PRD's "no palette swapping" rule: new art is about 0.5 MB, the old sprites were 8.7 MB.
+- Frames the AI drew with a heavier outline are skipped in the timing file instead of redrawn
+- Old sprites stay until the user approves the new set
+
+**Found, not fixed:**
+- The reveal screen hands out a lesson each time it opens. Reloading on that screen gives an extra one, and dev mode always gives two.
+- Before a session starts, the big timer shows 00:00 instead of the chosen length
+- `BELT_PROGRESSION` stops at blue belt, 4 stripes, so purple and up can't be reached yet
+
+**Next steps:**
+1. Woman's promotion sheet
+2. User tests on a real phone, including lock and return
+3. Then delete the 240 old sprites, the old pipeline scripts and `gym-background.jpg`, and merge to `main`
+
+## Lessons
+- Look at what the user actually sees before animating it. The window with the clouds was off-screen on every phone.
+- Put the numbers you'll want to tweak (timing, light, positions) in one config file. Then changes don't touch the code.
+- When an AI tool refuses or errors, change the wording before changing the plan. "Game character", calm words and "generate now" fixed most failures.
+
+**Status:** In progress — on branch `fightfocus-art-overhaul`, not live

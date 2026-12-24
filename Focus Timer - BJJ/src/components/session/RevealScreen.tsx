@@ -60,7 +60,7 @@ export function RevealScreen({ session, onContinue }: RevealScreenProps) {
         </h2>
 
         <div className="space-y-4 mb-6 text-gray-300">
-          <p>You focused for <span className="text-white font-bold">{minutes} minutes</span></p>
+          <p>You focused for <span className="text-white font-bold">{minutes} {minutes === 1 ? 'minute' : 'minutes'}</span></p>
           <p className="text-2xl font-bold text-green-400">+{xp} XP</p>
           {newStripe && phase !== 'celebrate' && (
             <p className="font-bold text-amber-300 animate-slideUp">
