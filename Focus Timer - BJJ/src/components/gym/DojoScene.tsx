@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { AvatarRenderer } from '@/components/avatar/AvatarRenderer'
+import { DojoBackdrop } from './DojoBackdrop'
 import { AvatarState, FRAME_H, FRAME_W } from '@/constants/spriteConfig'
 import { BeltColor } from '@/types/progression'
 
@@ -14,16 +15,14 @@ interface DojoSceneProps {
 }
 
 /**
- * The dojo "stage": background image with the fighter standing on the mat.
+ * The dojo "stage": the living room (DojoBackdrop) with the fighter on the mat.
  *
- * Layout notes (tuned to /dojo-background.jpg, 1672×941):
- * - The scene is a 4:3 crop of a wide image (4:3 not square, so the Start
- *   button stays above the fold on phones). `background-size: cover` keeps
- *   the full height and trims the sides, so the scroll, bench and mat stay centered.
+ * Layout notes:
+ * - The scene is a 4:3 crop of a wide painting (4:3 not square, so the Start
+ *   button stays above the fold on phones). dojoConfig.ts says where the crop starts.
  * - The mat starts ~67% down the image. The fighter's feet sit at ~10% from the
  *   bottom, so they stand mid-mat instead of floating at the wall.
  * - The fighter is ~48% of scene height, roughly human-scale next to the bench.
- * Change FEET_FROM_BOTTOM / FIGHTER_HEIGHT if you swap the background.
  */
 const FEET_FROM_BOTTOM = '10%'
 const FIGHTER_HEIGHT = '48%'
@@ -44,7 +43,9 @@ export function DojoScene({ state, onFighterClick, fighterDisabled, belt, oldBel
   )
 
   return (
-    <div className="dojo-scene relative w-full aspect-[4/3] overflow-hidden">
+    <div className="relative w-full aspect-[4/3] overflow-hidden rounded-t-lg">
+      <DojoBackdrop />
+
       {/* Ambient dust motes, floating in the light from the windows */}
       <div className="dust-mote" style={{ left: '15%', bottom: '35%', animationDuration: '7s', animationDelay: '0s' }} />
       <div className="dust-mote" style={{ left: '35%', bottom: '45%', animationDuration: '9s', animationDelay: '2.5s' }} />

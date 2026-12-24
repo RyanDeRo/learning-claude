@@ -33,7 +33,7 @@ body {
 
 /* Gym background */
 .gym-bg {
-  background-image: url('/dojo-background.jpg');
+  background-image: url('/dojos/home/room.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -41,7 +41,7 @@ body {
 }
 
 /* Heavy dark overlay: the page background is just ambience now —
-   the crisp dojo lives in .dojo-scene, so this one should recede */
+   the crisp dojo lives in DojoScene, so this one should recede */
 .gym-bg::before {
   content: '';
   position: absolute;
@@ -50,20 +50,30 @@ body {
   pointer-events: none;
 }
 
-/* The dojo stage the fighter stands in (see DojoScene.tsx) */
-.dojo-scene {
-  background-image: url('/dojo-background.jpg');
-  background-size: cover;
-  background-position: center bottom;
-  background-repeat: no-repeat;
-  animation: lightFlicker 8s ease-in-out infinite;
+/* Living dojo (see DojoBackdrop.tsx and dojoConfig.ts) */
+.dojo-swing { transform-origin: 50% 0; animation: dojoSwing ease-in-out infinite alternate; }
+.dojo-rustle { transform-origin: 50% 100%; animation: dojoRustle ease-in-out infinite alternate; }
+.dojo-clouds {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 800%;
+  background-size: 50% auto;
+  background-repeat: repeat-x;
+  animation: dojoDrift 120s linear infinite;
 }
 
-/* Fluorescent light flicker — very subtle, slow */
-@keyframes lightFlicker {
-  0%, 92%, 96%, 100% { opacity: 1; }
-  93%                  { opacity: 0.85; }
-  95%                  { opacity: 0.92; }
+@keyframes dojoSwing { from { transform: rotate(-1.1deg); } to { transform: rotate(1.1deg); } }
+@keyframes dojoRustle {
+  0%   { transform: skewX(-0.6deg); }
+  40%  { transform: skewX(1.2deg); }
+  60%  { transform: skewX(0.5deg); }
+  100% { transform: skewX(1.8deg); }
+}
+@keyframes dojoDrift { to { transform: translateX(-50%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .dojo-swing, .dojo-rustle, .dojo-clouds, .dust-mote { animation: none; }
+  .dust-mote { opacity: 0; }
 }
 
 /* Dust mote drift — floats upward and fades */
@@ -74,7 +84,7 @@ body {
   100% { transform: translateY(-120px) translateX(12px); opacity: 0; }
 }
 
-/* Dust mote elements — empty divs inside .dojo-scene */
+/* Dust mote elements — empty divs inside DojoScene */
 .dust-mote {
   position: absolute;
   width: 2px;

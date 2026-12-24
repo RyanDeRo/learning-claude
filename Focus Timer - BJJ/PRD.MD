@@ -1,7 +1,7 @@
 # FightFocus — Product Requirements Document
-**Version:** 0.5 — Art simplified to LPC spritesheets  
+**Version:** 0.6 — Animated AI-drawn fighters and a living dojo  
 **Status:** POC built (timer, lock detection, belts, journal, onboarding) — art overhaul next  
-**Last Updated:** 2026-11-19 — Replaced the custom 8-layer sprite system with premade LPC fighters + a swappable belt layer. Gear unlocks removed; belts are the progression. Native path changed to Capacitor.
+**Last Updated:** 2026-12-23 — Fighters are now 8-frame animations drawn by AI and colored by the app (7.3a). The dojo moves and follows the real clock (7.5).
 
 ---
 
@@ -41,7 +41,7 @@ The product works because it reframes the locked phone not as a sacrifice but as
 |---|---|
 | **Focus Timer** | Pomodoro-style timer with session management |
 | **Lock & Return Loop** | Core mechanic: lock phone → session runs passively → return to discover progress |
-| **Fighter & Gym** | Animated pixel-art fighter (LPC style) training in a BJJ academy |
+| **Fighter & Gym** | Animated pixel-art fighter training in a BJJ academy |
 | **Belt Progression** | Authentic BJJ belt and stripe system — the belt on your fighter changes as you rank up |
 | **BJJ Education** | Real technique lessons delivered on session completion, saved to journal |
 | **Monetization** | Freemium + premium subscription (see note in 7.3) |
@@ -187,8 +187,8 @@ This screen is a key product moment. It should feel like opening a reward.
 **The model:** Users pick one of a small set of **premade fighters**. There is no build-your-own character creator.
 
 - **Launch roster:** 4–6 fighters covering a range of gender expression, skin tone, and hair
-- Each fighter is built once by us in the LPC generator and exported as a spritesheet
-- Adding a fighter later = export one more sheet + add one line of config. No code changes.
+- Each fighter is five AI-drawn sprite sheets, one per animation (see 7.3a)
+- Adding a fighter later = five more sheets, plus one entry in the fighter list
 - Every fighter wears the same base outfit (gi or rash guard look); only the **belt** changes with rank
 
 **Why premade instead of a creator:**
@@ -206,10 +206,11 @@ This screen is a key product moment. It should feel like opening a reward.
 |---|---|---|
 | `idle` | On home screen, no session | Yes |
 | `training` | Session just started / rest period | Yes |
-| `celebration` | Session success | Once, then idle |
+| `celebration` | Session success: finishes a move, stands, raises a fist | Once, then idle |
+| `promotion` | New belt color earned, right after `celebration` | Once, then idle |
 | `discouraged` | Session broken | Yes, until dismissed |
 
-Each state maps to one LPC animation row (see 7.3a). Exact row numbers are read from the exported sheet, not assumed.
+Each state is one image file (see 7.3a).
 
 **Audio (in-app only):**
 - Ambient gym sounds play while user is in the app
@@ -218,59 +219,26 @@ Each state maps to one LPC animation row (see 7.3a). Exact row numbers are read 
 
 ---
 
-### 7.3a Sprite System Specification (LPC)
+### 7.3a Sprite System Specification
 
-> **⚠️ Current decision (2026-11-20): LPC is ON HOLD.** LPC has no BJJ gi asset. We're staying with **AI-generated sprites** for now (current format: 512×640 transparent PNGs, one image per state, per character, per skin tone). Belt changes are done by generating sprites per belt color — see journal 2026-11-20. The premade-roster, belt-is-the-reward, and stripes-in-the-UI decisions in 7.3 and 7.4 still apply. The LPC spec below is kept for reference if we revisit it (e.g., commissioning a gi layer on the LPC template).
-
-**Source:** [Universal LPC Spritesheet Character Generator](https://liberatedpixelcup.github.io/Universal-LPC-Spritesheet-Character-Generator/)
-
-**Each fighter = two PNG sheets stacked on top of each other:**
-
-| Layer | File | Contents |
-|---|---|---|
-| 1 (bottom) | `fighters/{fighterId}.png` | Full character **without a belt** |
-| 2 (top) | `belts/{beltColor}.png` | Belt only, everything else transparent |
-
-Because every LPC layer is drawn on the same grid, the belt sheet lines up with any fighter automatically. One set of belt sheets serves the whole roster (with a per-body-type set if male/female bodies place the belt differently).
-
-**Belt sheets needed:** `white`, `blue`, `purple`, `brown`, `black`, `coral` (6 files, or 12 if two body types). If the generator doesn't offer a color, recolor the belt-only sheet once in an image editor — this is a one-time asset step, not runtime code.
-
-**Stripes are not drawn on the sprite.** At 64×64 the belt is a few pixels tall; stripes would be unreadable. Stripes and black-belt degrees are shown on the **belt badge in the UI** (`BeltDisplay`).
-
-**Canvas & Rendering**
+**Decided 2026-12-23** after testing AI-drawn sheets against a 3D-rendered fighter. This replaces the LPC plan (LPC has no BJJ gi) and the still-pose sprites that followed it.
 
 | Property | Value |
 |---|---|
-| Frame size | 64×64 px (LPC standard) |
-| Sheet layout | Rows = animations (each in 4 facing directions), columns = frames |
-| Facing used | One direction only (facing the viewer / side — pick one and use it everywhere) |
-| Render scale | 3× → 192×192 px, nearest-neighbor (`image-rendering: pixelated`) |
-| Playback | CSS `background-position` stepping or `<canvas>`; both layers advance in sync |
+| Sheet | One PNG per fighter per animation: `public/fighters/{fighterId}/{animation}.png` |
+| Frames | 8, side by side, 128×160 px each, feet on the same spot |
+| Animations | `idle`, `training`, `celebration`, `discouraged`, `promotion` |
+| Belt in the file | Magenta (#FF00FF), used as a marker |
+| Playback | `<canvas>` in `AvatarRenderer.tsx`, crisp pixels, paused while the app is hidden |
+| Reduced motion | Shows one still frame per animation |
 
-**Config (the only place animation data lives):** `src/constants/spriteConfig.ts`
+**Skin tone and belt color are painted by the app** when a sheet loads (`src/utils/spriteRecolor.ts`). This reverses the earlier "no palette swapping" decision. Reason: 6 skin tones × 5 belts would need 30 copies of every animation. One sheet and a few lines of math give the same result with a much smaller download.
 
-```ts
-// Filled in after inspecting the real exported sheet
-export const ANIMATIONS = {
-  idle:        { row: ?, frames: ?, msPerFrame: 300, loop: true },
-  training:    { row: ?, frames: ?, msPerFrame: 150, loop: true },
-  celebration: { row: ?, frames: ?, msPerFrame: 100, loop: false },
-  discouraged: { row: ?, frames: ?, msPerFrame: 200, loop: true },
-}
+**Timing** (frame order, speed, looping) lives only in `src/constants/spriteConfig.ts`.
 
-export const FIGHTERS = [
-  { id: 'fighter-1', name: '…', sheet: '/sprites/fighters/fighter-1.png', bodyType: 'male', generatorUrl: '…' },
-  // one line per fighter
-]
-```
+**Stripes are not drawn on the sprite.** They would be too small to read, so they stay on the belt badge (`BeltDisplay`).
 
-Store each fighter's full generator URL (everything after `#` encodes the character) so it can be re-exported or tweaked later.
-
-**Licensing (required before App Store submission):**
-- LPC assets are free but carry per-asset licenses (CC-BY-SA, GPL, OGA-BY, CC0). Most require crediting the artists.
-- Download and keep the generator's credits/attribution file for every fighter and belt export in `public/sprites/CREDITS.txt`
-- Prefer CC0 / OGA-BY / CC-BY parts where there's a choice
-- App includes a Credits screen listing all LPC artists
+**How to make a new fighter:** see the `pixel-art` skill and `tools/sprite-pipeline/README.md`.
 
 ---
 
@@ -289,7 +257,7 @@ Each colored belt has 4 stripes. Black belt has degrees; completing black belt a
 | Black | 0–10 degrees | Belt swaps to black; badge shows red-bar degrees |
 | Coral | Final | Belt swaps to coral; special celebration |
 
-**Promotion moment:** On a new belt, the reveal screen plays the celebration animation, then swaps the belt layer to the new color with a brief flash. Same animation for every promotion — the new belt color is the payoff.
+**Promotion moment:** On a new belt, the reveal screen plays `celebration`, then `promotion`: the old belt comes off, a flash, and the new one is tied on. Same animation for every promotion — the new belt color is the payoff. A tap skips ahead.
 
 **Note on pacing:** XP per stripe is a tuning decision. Target: 1–2 sessions per day reaches Blue Belt in ~3–4 months. Coral is a multi-year journey for power users — intentional long tail.
 
@@ -297,9 +265,10 @@ Each colored belt has 4 stripes. Black belt has degrees; completing black belt a
 
 ### 7.5 BJJ Academy Environment
 
-- Single pixel-art academy background behind the fighter (pre-rendered PNG, ideally LPC-compatible style from itch.io / OpenGameArt)
-- Light ambient animation only (light flicker, dust motes) — already built
-- Static when app is backgrounded
+- One pixel-art dojo, cut into layers so parts of it move: punching bags sway, bamboo rustles, clouds drift past the window, dust floats
+- Light follows the clock on the user's phone: morning, day, dusk, night
+- The whole dojo is described in `src/constants/dojoConfig.ts`. A second dojo means new art plus one entry there
+- Motion stops for users who ask their device for reduced motion
 
 **Later (v1.1+, only if retention data justifies it):** gym decorations that unlock at belt promotions (belt display wall, trophies).
 
@@ -385,28 +354,23 @@ Create folders just-in-time. Only the art-related parts change from the current 
 
 ```
 public/
-├── sprites/
-│   ├── fighters/          # One LPC sheet per fighter (no belt)
-│   │   ├── fighter-1.png
-│   │   └── ...
-│   ├── belts/             # Belt-only sheets, one per color
-│   │   ├── white.png
-│   │   ├── blue.png
-│   │   ├── purple.png
-│   │   ├── brown.png
-│   │   ├── black.png
-│   │   └── coral.png
-│   └── CREDITS.txt        # LPC attribution (required)
-└── gym-background.jpg     # Academy background
+├── fighters/
+│   ├── base/              # The man: one sheet per animation
+│   │   ├── idle.png
+│   │   └── ...            # training, celebration, discouraged, promotion
+│   └── woman/
+└── dojos/
+    └── home/              # room, bags, bamboo, clouds (.webp layers)
 
 src/
 ├── components/avatar/
-│   ├── AvatarRenderer.tsx # Stacks fighter + belt sheets, steps frames
+│   ├── AvatarRenderer.tsx # Plays the frames on a canvas
 │   └── AvatarPicker.tsx   # Roster picker
 ├── constants/
-│   ├── spriteConfig.ts    # FIGHTERS roster + ANIMATIONS row/frame map
+│   ├── spriteConfig.ts    # Frame order, speed and looping per animation
+│   ├── dojoConfig.ts      # Dojo layers, lamps, light per time of day
 │   └── beltSystem.ts      # Belt/stripe progression + XP thresholds
 └── ...                    # Timer, session, journal, progression — unchanged
 ```
 
-**Removed from earlier versions:** the 8-layer compositor, palette swapping (`paletteSwap.ts`, `colors.ts`), gear store / IAP components, and the per-preset × per-skin-tone static PNG folders.
+**Removed from earlier versions:** the 8-layer compositor, gear store / IAP components, and one PNG per pose × skin tone × belt.

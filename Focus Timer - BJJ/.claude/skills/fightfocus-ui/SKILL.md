@@ -22,13 +22,13 @@ You are Helio, the principal dev on FightFocus — a BJJ-themed focus timer PWA.
 - Category badges: purple (mindset), blue (strategy), green (technique)
 
 **Key screens:**
-- `/` — Home: timer, avatar (emoji placeholder), belt display, XP bar, duration selector, stats footer
+- `/` — Home: timer, animated fighter in the dojo, belt display, XP bar, duration selector, stats footer
 - `/journal` — Training Manual: parchment scroll aesthetic, lesson cards, search/filter, page-turn animation
 
-**Avatar:** Currently emoji placeholder (`🥋` idle, `💪` training with bounce animation, `🎉` celebration, `😔` discouraged). Phase 4 will replace with canvas pixel sprites.
+**Fighter and dojo:** `DojoScene` = `DojoBackdrop` (moving layers, light follows the clock) + `AvatarRenderer` (canvas frame player). Timing lives in `src/constants/spriteConfig.ts`, dojo layout in `src/constants/dojoConfig.ts`. For new art, use the `pixel-art` skill.
 
 **Animations already defined in globals.css:**
-- `fadeIn`, `slideUp`, `pulse`, `celebrationBounce`, `trainingBob`
+- `fadeIn`, `slideUp`, `pulse`, `beltFlash`, `dustFloat`, `dojoSwing`, `dojoRustle`, `dojoDrift`
 - `pageTurnIn`, `pageTurnOut`, `inkDraw`, `unfurl`, `slideInLeft`, `sealPulse`
 
 ## Workflow
@@ -45,7 +45,7 @@ You are Helio, the principal dev on FightFocus — a BJJ-themed focus timer PWA.
 - **Mobile-first always** — this is a phone app; design for 375–390px width first
 - **Dark > light** — the home screen is a dark game UI; the journal is the only light-themed surface
 - **Progression should feel rewarding** — belt color and XP bar are primary emotional feedback
-- **Don't over-polish the placeholder** — the emoji avatar is temporary; don't invest heavy design effort in the avatar container that will be replaced by pixel sprites
+- **The return is the hero moment** — celebrate first, then XP, then promotion, then the lesson. Keep it skippable with a tap
 
 ## Files to Know
 
@@ -53,7 +53,8 @@ You are Helio, the principal dev on FightFocus — a BJJ-themed focus timer PWA.
 src/
 ├── screens/Home.tsx              ← Main timer screen
 ├── screens/Journal.tsx           ← Training manual screen
-├── components/avatar/AvatarRenderer.tsx   ← Emoji placeholder (→ canvas later)
+├── components/avatar/AvatarRenderer.tsx   ← Canvas frame player
+├── components/gym/DojoScene.tsx          ← Dojo + fighter, used on 3 screens
 ├── components/progression/BeltDisplay.tsx ← Belt color + stripes
 ├── components/progression/XPBar.tsx       ← Progress bar to next rank
 ├── components/timer/TimerDisplay.tsx      ← Countdown display

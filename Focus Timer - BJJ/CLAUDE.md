@@ -57,7 +57,8 @@ FightFocus is a focus timer app with martial arts gamification. Users lock their
 - Web-first (React PWA with Vite)
 - No background processing during lock (app is idle)
 - Lock detection via Page Visibility API
-- Sprites: AI-generated poses processed by `tools/sprite-pipeline/` (skin tones and belt colors are scripted, not generated). 512×640 transparent PNGs. See the `pixel-art` skill.
+- Fighters: AI-drawn 8-frame sprite sheets, sliced by `tools/sprite-pipeline/slice_sheet.py`. The app paints skin tone and belt color at load. See the `pixel-art` skill.
+- Dojo: one painting cut into moving layers by `tools/dojo/split_layers.py`, placed by `src/constants/dojoConfig.ts`.
 - Native: Capacitor wraps the web app for iOS/Android (after the art overhaul)
 - State management: Zustand
 - Styling: Tailwind CSS
@@ -88,7 +89,7 @@ Make sure to give me vibe coding and AI usage tips. This project is for the goal
 
 - **PRD:** Full product spec and architecture
 - **Journal:** Session-by-session progress log (update after EVERY interaction)
-- **Current Phase:** POC built (timer, lock detection, belts, journal, onboarding, dojo scene). Now: belt-rank sprites, promotion moment, then App Store prep. See the latest journal entry for the live task list.
+- **Current Phase:** Art overhaul (animated fighters, return moment, living dojo) on branch `fightfocus-art-overhaul`, waiting for a real-phone test before merging. Then App Store prep. See the latest journal entry for the live task list.
 
 
 ## Persona

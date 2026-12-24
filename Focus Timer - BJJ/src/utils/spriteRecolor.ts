@@ -6,7 +6,7 @@ import { SkinTone } from '@/types/avatar'
  *
  * WHY in the app: 6 skin tones × 5 belts would mean shipping 30 copies of every
  * animation. Shipping one and repainting it takes a moment on load instead.
- * Same math as tools/sprite-pipeline/recolor_skin.py and recolor_belt.py.
+ * The belt math comes from tools/sprite-pipeline/recolor_belt.py.
  */
 type RGB = [number, number, number]
 
@@ -19,14 +19,15 @@ const BELTS: Record<BeltColor, RGB> = {
   coral: [0xc8, 0x2c, 0x2c],
 }
 
-// [hue shift in degrees, saturation ×, brightness +] relative to the drawn tone (3)
+// [hue shift in degrees, saturation ×, brightness ×] relative to the drawn tone (3).
+// Tuned so each tone lands on its swatch in AvatarConfigFields.tsx.
 const TONES: Record<SkinTone, RGB> = {
-  1: [8.5, 0.55, 35],
-  2: [4.2, 0.75, 18],
-  3: [0, 1, 0],
-  4: [-4.2, 1.15, -18],
-  5: [-8.5, 1.3, -34],
-  6: [-12.7, 1.45, -48],
+  1: [-2, 0.42, 1.02],
+  2: [0, 0.6, 0.97],
+  3: [0, 1, 1],
+  4: [-3, 0.96, 0.82],
+  5: [-6, 0.92, 0.63],
+  6: [-7, 0.88, 0.47],
 }
 
 const clamp = (n: number, lo = 0, hi = 255) => Math.min(hi, Math.max(lo, n))
@@ -53,9 +54,9 @@ function paint([r, g, b]: RGB, tone: SkinTone, belt: BeltColor): RGB {
   const hue = (60 * (g - b)) / d
   if (hue < 0 || hue > 56) return [r, g, b]
 
-  const [dh, sm, dv] = TONES[tone]
+  const [dh, sm, vm] = TONES[tone]
   const h = (((hue + dh) % 360) + 360) % 360
-  const v = clamp(max + dv)
+  const v = clamp(max * vm)
   const s = clamp(sat * sm, 0, 1)
   const f = (n: number) => {
     const k = (n + h / 60) % 6
