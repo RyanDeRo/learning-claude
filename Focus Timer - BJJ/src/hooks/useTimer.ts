@@ -65,7 +65,8 @@ export function useTimer() {
     })
 
     // Award XP if session was successful
-    const xpEarned = goalReached ? awardXP(session.goalDuration) : 0
+    const award = goalReached ? awardXP(session.goalDuration) : null
+    const xpEarned = award?.xpEarned ?? 0
 
     console.log('💰 XP calculation:', {
       goalReached,
@@ -82,6 +83,8 @@ export function useTimer() {
         state: goalReached ? 'session_complete' : 'session_broken',
         timeCompleted: elapsed,
         xpEarned,
+        rankBefore: award?.rankBefore,
+        rankAfter: award?.rankAfter,
       }
     })
 

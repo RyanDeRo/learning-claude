@@ -1,3 +1,5 @@
+import type { BeltRank } from '@/types/progression'
+
 // Session state machine types
 export type SessionState =
   | 'idle'           // No session running
@@ -13,6 +15,8 @@ export interface Session {
   returnTimestamp?: number    // Unix timestamp when user returned
   state: SessionState
   xpEarned?: number           // XP awarded if successful
+  rankBefore?: BeltRank       // Rank going in, so the reveal knows if you were promoted
+  rankAfter?: BeltRank
   timeCompleted?: number      // Actual time completed in seconds
 }
 

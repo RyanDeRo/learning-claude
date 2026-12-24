@@ -1,6 +1,6 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-import { ProgressionState } from '@/types/progression'
+import { BeltRank, ProgressionState } from '@/types/progression'
 import { getCurrentBeltStage } from '@/constants/beltSystem'
 import { calculateSessionXP, isFirstSessionToday } from '@/utils/xpCalc'
 import { getLessonByIndex, type BJJLesson } from '@/constants/bjjLessons'
@@ -17,11 +17,17 @@ import { getLessonByIndex, type BJJLesson } from '@/constants/bjjLessons'
  * so progression is preserved across browser refreshes.
  */
 
+export interface XPAward {
+  xpEarned: number
+  rankBefore: BeltRank
+  rankAfter: BeltRank
+}
+
 interface ProgressionStore extends ProgressionState {
   lastSessionTimestamp: number | null
   receivedLessons: string[]  // Array of lesson IDs user has received
   lastDuration: number  // Last selected session duration in seconds
-  awardXP: (sessionDurationSeconds: number) => number  // Returns XP earned
+  awardXP: (sessionDurationSeconds: number) => XPAward
   getNextLesson: () => BJJLesson | null  // Returns next lesson in sequence
   setLastDuration: (durationSeconds: number) => void  // Store last duration choice
   reset: () => void
@@ -102,7 +108,7 @@ export const useProgressionStore = create<ProgressionStore>()(
           lastSessionTimestamp: Date.now(),
         })
 
-        return xpEarned
+        return { xpEarned, rankBefore: state.currentBelt, rankAfter: newBeltStage.rank }
       },
 
       reset: () => {

@@ -1,11 +1,16 @@
+import { useState } from 'react'
 import { AvatarRenderer } from '@/components/avatar/AvatarRenderer'
-
-type AvatarState = 'idle' | 'training' | 'celebration' | 'discouraged'
+import { AvatarState, FRAME_H, FRAME_W } from '@/constants/spriteConfig'
+import { BeltColor } from '@/types/progression'
 
 interface DojoSceneProps {
   state: AvatarState
   onFighterClick?: () => void
   fighterDisabled?: boolean
+  /** Passed through to AvatarRenderer (used by the reveal screen) */
+  belt?: BeltColor
+  oldBelt?: BeltColor
+  onDone?: () => void
 }
 
 /**
@@ -22,9 +27,22 @@ interface DojoSceneProps {
  */
 const FEET_FROM_BOTTOM = '10%'
 const FIGHTER_HEIGHT = '48%'
-const SPRITE_ASPECT = 512 / 640 // width / height of the current sprite canvas
+const SPRITE_ASPECT = FRAME_W / FRAME_H
 
-export function DojoScene({ state, onFighterClick, fighterDisabled }: DojoSceneProps) {
+export function DojoScene({ state, onFighterClick, fighterDisabled, belt, oldBelt, onDone }: DojoSceneProps) {
+  const [flash, setFlash] = useState(false)
+  const fighterBox = { bottom: FEET_FROM_BOTTOM, height: FIGHTER_HEIGHT, aspectRatio: SPRITE_ASPECT }
+  const fighter = (
+    <AvatarRenderer
+      state={state}
+      size="fill"
+      belt={belt}
+      oldBelt={oldBelt}
+      onDone={onDone}
+      onBeltSwap={() => setFlash(true)}
+    />
+  )
+
   return (
     <div className="dojo-scene relative w-full aspect-[4/3] overflow-hidden">
       {/* Ambient dust motes, floating in the light from the windows */}
@@ -39,16 +57,25 @@ export function DojoScene({ state, onFighterClick, fighterDisabled }: DojoSceneP
         style={{ bottom: `calc(${FEET_FROM_BOTTOM} - 1.5%)`, width: '22%', height: '4%' }}
       />
 
-      {/* The fighter. Tap to change fighter. */}
-      <button
-        className="absolute left-1/2 -translate-x-1/2"
-        style={{ bottom: FEET_FROM_BOTTOM, height: FIGHTER_HEIGHT, aspectRatio: SPRITE_ASPECT }}
-        onClick={onFighterClick}
-        disabled={fighterDisabled}
-        aria-label="Change fighter"
-      >
-        <AvatarRenderer state={state} size="fill" />
-      </button>
+      {/* The fighter. On Home, tap to change fighter. */}
+      {onFighterClick ? (
+        <button
+          className="absolute left-1/2 -translate-x-1/2"
+          style={fighterBox}
+          onClick={onFighterClick}
+          disabled={fighterDisabled}
+          aria-label="Change fighter"
+        >
+          {fighter}
+        </button>
+      ) : (
+        <div className="absolute left-1/2 -translate-x-1/2" style={fighterBox}>
+          {fighter}
+        </div>
+      )}
+
+      {/* Brief flash when a new belt appears */}
+      {flash && <div className="belt-flash" onAnimationEnd={() => setFlash(false)} />}
     </div>
   )
 }
