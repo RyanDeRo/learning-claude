@@ -1566,7 +1566,7 @@ Session Complete → XP Award → New Technique Unlocked → Lesson Card → Con
 **What we did:**
 - User picked Route A (Gemini sprite sheets), "by far"
 - Animation player: one image strip per move, played on a canvas. The app paints skin tone and belt color itself.
-- Man: all 5 animations (idle, training, celebration, discouraged, promotion). Woman: 4 of 5, promotion still being drawn.
+- Man: all 5 animations (idle, training, celebration, discouraged, promotion). Woman: all 5. Gemini declined to draw her belt coming off (3 chats), so her promotion reuses existing frames: she tugs the old belt, flash, tugs the new one tight, fist up.
 - Return moment: fighter gets up and celebrates → XP counts up → belt ceremony if a new belt was earned → lesson. A tap skips ahead.
 - Living dojo: bags sway, bamboo rustles, clouds drift, and the light follows the phone's clock (morning, day, dusk, night)
 - Moved the camera left. The window was cropped off on phones, and the fighter was covering the 柔術 scroll.
@@ -1578,7 +1578,7 @@ Session Complete → XP Award → New Technique Unlocked → Lesson Card → Con
 - Rewritten: `AvatarRenderer.tsx`, `RevealScreen.tsx`; smaller edits in `BrokenScreen.tsx`, `DojoScene.tsx`, `progressionStore.ts`, `useTimer.ts`, `session.ts`, `globals.css`
 - `public/dojo-background.jpg` moved to `art examples/dojo/home.jpg`
 
-**Checked in Chrome at 390px:** onboarding, picker, idle, a real 60-second session, a broken session, white → blue promotion (man), day/dusk/night. Not checked: a real phone, reduced motion, the morning light.
+**Checked in Chrome at 390px:** onboarding, picker, idle, a real 60-second session, a broken session, white → blue promotion (both fighters), day/dusk/night. Not checked: a real phone, reduced motion, the morning light.
 
 **Decisions made:**
 - App paints skin and belts at load. This reverses the PRD's "no palette swapping" rule: new art is about 0.5 MB, the old sprites were 8.7 MB.
@@ -1591,13 +1591,12 @@ Session Complete → XP Award → New Technique Unlocked → Lesson Card → Con
 - `BELT_PROGRESSION` stops at blue belt, 4 stripes, so purple and up can't be reached yet
 
 **Next steps:**
-1. Woman's promotion sheet
-2. User tests on a real phone, including lock and return
-3. Then delete the 240 old sprites, the old pipeline scripts and `gym-background.jpg`, and merge to `main`
+1. User tests on a real phone, including lock and return
+2. Then delete the 240 old sprites, the old pipeline scripts and `gym-background.jpg`, and merge to `main`
 
 ## Lessons
 - Look at what the user actually sees before animating it. The window with the clouds was off-screen on every phone.
 - Put the numbers you'll want to tweak (timing, light, positions) in one config file. Then changes don't touch the code.
-- When an AI tool refuses or errors, change the wording before changing the plan. "Game character", calm words and "generate now" fixed most failures.
+- When an AI tool refuses or errors, change the wording before changing the plan. "Game character", calm words and "generate now" fixed most failures. When it keeps saying no, change the design: the frames we already had were enough.
 
-**Status:** In progress — on branch `fightfocus-art-overhaul`, not live
+**Status:** Built, waiting on the user's phone test — on branch `fightfocus-art-overhaul`, not live

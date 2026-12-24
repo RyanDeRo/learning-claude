@@ -28,6 +28,17 @@ Use the same number for every sheet of one fighter.
 
 Skin tones and belts are not made here. The app paints them (`src/utils/spriteRecolor.ts`).
 
+## Reuse frames you already have
+
+`compose_strip.py` builds a new strip from existing ones. The woman's promotion:
+
+```bash
+tools/sprite-pipeline/.venv/bin/python tools/sprite-pipeline/compose_strip.py public/fighters/woman promotion \
+  idle:0 idle:4 idle:5 idle:5 idle:6 idle:6 celebration:6 celebration:7
+```
+
+Run it again if you ever re-slice her idle or celebration sheets.
+
 ## Old scripts
 
 `liftsubject`, `normalize.py`, `recolor_skin.py` and `recolor_belt.py` made the still

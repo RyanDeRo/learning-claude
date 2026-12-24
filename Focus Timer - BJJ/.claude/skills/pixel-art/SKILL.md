@@ -44,6 +44,7 @@ Keep the meaning of each frame number the same as the existing fighters, so one 
 **When Gemini misbehaves:**
 - It writes a prompt instead of drawing: reply "Yes, generate that image now, using the attached images as the character reference."
 - It errors: describe the character as a "game character", and use calm words. Avoid wording about loosening or removing the belt or uniform.
+- It keeps declining a scene: don't fight it. Build the animation from frames you already have with `compose_strip.py` (the woman's `promotion` was made this way).
 - It takes 1 to 4 minutes. Don't reload the page.
 
 **Accept a sheet only if:** 8 separate full bodies, same face in all, even outline thickness, belt clearly magenta, no magenta elsewhere.
